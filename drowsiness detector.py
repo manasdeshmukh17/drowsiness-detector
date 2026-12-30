@@ -240,7 +240,7 @@ ctx = webrtc_streamer(
                   "turns:standard.relay.metered.ca:443?transport=tcp"],
          "username": st.secrets["TURN_USER"],
          "credential": st.secrets["TURN_PASS"]},
-    ]},,
+    ]},
     media_stream_constraints={"video": True, "audio": False},
     async_processing=True,
 )
