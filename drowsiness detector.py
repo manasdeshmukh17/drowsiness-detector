@@ -233,7 +233,14 @@ ctx = webrtc_streamer(
     key="drowsiness",
     mode=WebRtcMode.SENDRECV,
     video_processor_factory=Processor,
-    rtc_configuration={"iceServers": [{"urls": ["stun:stun.l.google.com:19302"]}]},
+        rtc_configuration={"iceServers": [
+        {"urls": ["stun:stun.l.google.com:19302"]},
+        {"urls": ["turn:standard.relay.metered.ca:80",
+                  "turn:standard.relay.metered.ca:443",
+                  "turns:standard.relay.metered.ca:443?transport=tcp"],
+         "username": st.secrets["TURN_USER"],
+         "credential": st.secrets["TURN_PASS"]},
+    ]},,
     media_stream_constraints={"video": True, "audio": False},
     async_processing=True,
 )
